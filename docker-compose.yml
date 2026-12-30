@@ -38,10 +38,11 @@ services:
     - INFLUXDB_REPORTING_DISABLED=true
     - DOCKER_INFLUXDB_INIT_RETENTION=52w
     ports:
-      - "8086:8086"
+      - "127.0.0.1:8086:8086"
 
   grafana:
     image: grafana/grafana:11.1.0
+    restart: unless-stopped
     ports:
       - "3000:3000"
     volumes:
@@ -52,8 +53,8 @@ services:
     depends_on:
       - influxdb
     environment:
-      - GF_SECURITY_ADMIN_USER=grafana
-      - GF_SECURITY_ADMIN_PASSWORD=grafana
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?set in .env}
       - GF_ANALYTICS_REPORTING_ENABLED=false
       - GF_ANALYTICS_CHECK_FOR_UPDATES=false
 
